@@ -27,17 +27,17 @@ Architecture is designed to be highly available and scalable, with the following
 
 Short summary
 
-- Use layered provisioning: network → data → platform → compute → integration → infra-services.
+- Use layered provisioning: network → data → compute → integration → monitoring.
 - Design for HA: multi-AZ subnets, Aurora Serverless v2 multi-AZ, Lambda in multiple subnets/AZs, NAT per AZ, redundant components, and rely on API Gateway’s regional/global HA.
 - Modular Terraform with clear dependencies and ordered apply
 
 Order-of-operations (practical)
 
-- Deploy 00-network.
-- Deploy 10-security.
-- Deploy 20-data (Aurora + Secrets).
-- Deploy 30-platform (provision monitoring, optional proxy).
+- Deploy 00-network (networking & DNS)
+- Deploy 10-security (SG & AC)
+- Deploy 20-data (Aurora + S3 + Secrets).
 - Build/package Node.js app artifact and upload to S3 (or use container repo).
-- Deploy 40-compute (Lambda functions referencing Secrets/DB).
-- Deploy 50-integration (API Gateway routes wired to Lambda).
+- Deploy 30-compute (Lambda functions referencing Secrets/DB).
+- Deploy 40-integration (API Gateway routes wired to Lambda, ans CF).
+- Deploy 50-monitoring
 - Deploy 60-extras (Cognito, WAF, Route53, DNS).
